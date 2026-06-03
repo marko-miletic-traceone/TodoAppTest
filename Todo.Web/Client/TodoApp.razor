@@ -1,20 +1,26 @@
 ﻿@inject TodoClient Client
 
-@if (!string.IsNullOrEmpty(CurrentUser))
-{
-    <ul class="nav justify-content-center">
-        <li class="nav-item">
-            Logged in as <strong>@CurrentUser</strong>
-            <a class="btn btn-primary" role="button" @onclick="@Logout">Logout</a>
-        </li>
-    </ul>
+<div class="todo-app">
+    @if (!string.IsNullOrEmpty(CurrentUser))
+    {
+        <div class="todo-toolbar">
+            <ul class="nav justify-content-center todo-toolbar__nav">
+                <li class="nav-item todo-toolbar__item">
+                    Logged in as <strong>@CurrentUser</strong>
+                    <a class="btn btn-primary todo-toolbar__logout" role="button" @onclick="@Logout">Logout</a>
+                </li>
+            </ul>
+        </div>
 
-    <TodoList OnForbidden="@Logout" />
-}
-else
-{
-    <LogInForm OnLoggedIn="@HandleLogin" SocialProviders="@SocialProviders" />
-}
+        <TodoList OnForbidden="@Logout" />
+    }
+    else
+    {
+        <div class="todo-auth-view">
+            <LogInForm OnLoggedIn="@HandleLogin" SocialProviders="@SocialProviders" />
+        </div>
+    }
+</div>
 
 @code {
     [Parameter] 

@@ -8,28 +8,30 @@
 }
 else
 {
-    <h6 class="mb-3">Todo List</h6>
+    <div class="todo-panel">
+        <h6 class="mb-3 todo-panel__title">Todo List</h6>
 
-    <EditForm @ref="@form" Model="@this" OnValidSubmit="@AddTodo" class="d-flex justify-content-center align-items-center mb-4">
-        <DataAnnotationsValidator />
-        <div class="form-outline flex-fill">
-            <InputText autofocus class="form-control form-control-lg" @bind-Value="@NewTodo" placeholder="Type a new todo item" />
-            <ValidationMessage For="@(() => NewTodo)" />
-        </div>
-    </EditForm>
+        <EditForm @ref="@form" Model="@this" OnValidSubmit="@AddTodo" class="d-flex justify-content-center align-items-center mb-4 todo-panel__form">
+            <DataAnnotationsValidator />
+            <div class="form-outline flex-fill">
+                <InputText autofocus class="form-control form-control-lg todo-panel__input" @bind-Value="@NewTodo" placeholder="Type a new todo item" />
+                <ValidationMessage For="@(() => NewTodo)" />
+            </div>
+        </EditForm>
 
-    <ul class="list-group mb-0">
-        @foreach (var todo in todos)
-        {
-            <li class="list-group-item d-flex justify-content-between align-items-center border-start-0 border-top-0 border-end-0 border-bottom rounded-0 mb-2" @key="@todo.Id">
-                <div class="d-flex align-items-center">
-                    <input class="form-check-input me-2" type="checkbox" value="" aria-label="..." />
-                    @todo.Title
-                </div>
-                <a data-mdb-toggle="tooltip" title="Remove item" style="text-decoration:none" @onclick="@(() => DeleteTodo(todo))">🗙</a>
-            </li>
-        }
-    </ul>
+        <ul class="list-group mb-0 todo-panel__list">
+            @foreach (var todo in todos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center border-start-0 border-top-0 border-end-0 border-bottom rounded-0 mb-2 todo-panel__item" @key="@todo.Id">
+                    <div class="d-flex align-items-center todo-panel__item-content">
+                        <input class="form-check-input me-2 todo-panel__checkbox" type="checkbox" value="" aria-label="..." />
+                        @todo.Title
+                    </div>
+                    <a class="todo-panel__delete" data-mdb-toggle="tooltip" title="Remove item" style="text-decoration:none" @onclick="@(() => DeleteTodo(todo))">🗙</a>
+                </li>
+            }
+        </ul>
+    </div>
 }
 
 @code {

@@ -1,34 +1,36 @@
 ﻿@inject TodoClient Client
 
-<EditForm Model="@this" class="form-horizontal py-5" OnValidSubmit="@Login">
-    <DataAnnotationsValidator />
-    <div class="mb-3">
-        <label for="email" class="form-label">Email</label>
-        <InputText id="email" class="form-control" @bind-Value="Email" />
-        <ValidationMessage For="@(() => Email)" />
-    </div>
-    <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
-        <InputText id="password" type="password" class="form-control" @bind-Value="Password" />
-        <ValidationMessage For="@(() => Password)" />
-    </div>
-    <div>
-        <button class="btn btn-primary">Login</button>
-        <button type="button" class="btn btn-secondary" @onclick="@Create">Create User</button>
-    </div>
-</EditForm>
+<div class="auth-card">
+    <EditForm Model="@this" class="form-horizontal py-5 auth-card__form" OnValidSubmit="@Login">
+        <DataAnnotationsValidator />
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <InputText id="email" class="form-control auth-card__input" @bind-Value="Email" />
+            <ValidationMessage For="@(() => Email)" />
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <InputText id="password" type="password" class="form-control auth-card__input" @bind-Value="Password" />
+            <ValidationMessage For="@(() => Password)" />
+        </div>
+        <div class="auth-card__actions">
+            <button class="btn btn-primary">Login</button>
+            <button type="button" class="btn btn-secondary" @onclick="@Create">Create User</button>
+        </div>
+    </EditForm>
 
-<div class="form-horizontal">
-    @foreach (var provider in SocialProviders)
+    <div class="form-horizontal auth-card__providers">
+        @foreach (var provider in SocialProviders)
+        {
+            <a class="btn btn-secondary m-1" role="button" href="auth/login/@provider">@provider</a>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(alertMessage))
     {
-        <a class="btn btn-secondary m-1" role="button" href="auth/login/@provider">@provider</a>
+        <div class="alert alert-danger">@alertMessage</div>
     }
 </div>
-
-@if (!string.IsNullOrEmpty(alertMessage))
-{
-    <div class="alert alert-danger">@alertMessage</div>
-}
 
 @code {
     string? alertMessage;
