@@ -9,15 +9,16 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
     <title>Todo App</title>
     <base href="/" />
     <link rel="stylesheet" href="bootstrap/dist/css/bootstrap.min.css" />
     <link href="css/app.css" rel="stylesheet" />
 </head>
 
-<body>
-    <div class="container">
-        <main role="main" class="pb-3">
+<body class="app-shell">
+    <div class="container app-shell__container">
+        <main role="main" class="pb-3 app-shell__main">
             <TodoApp CurrentUser="@userName" SocialProviders="@providerNames" @rendermode="@RenderMode.InteractiveWebAssembly" />
         </main>
     </div>
